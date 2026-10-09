@@ -1,0 +1,17 @@
+metric,value
+n,3
+k_max,3
+simulation_time,1000000.000000000000
+seed,20260930
+initial_state,0
+final_state,2
+transition_epochs,1127607
+arrival_batches,793399
+arrived_events,1445064
+event_intensity,1.445064000000
+parameter_count,39
+defined_quality_count,39
+undefined_quality_count,0
+average_relative_error,0.004744407501
+average_relative_error_percent,0.474440750111
+maximum_relative_error,0.017763792014
