@@ -88,7 +88,6 @@ pub fn simulate(
 
         if next_time > horizon {
             time_in_state[state] += horizon - time;
-            time = horizon;
             break;
         }
 
