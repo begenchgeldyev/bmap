@@ -1,0 +1,10 @@
+[package]
+name = "bmap_simulator"
+version = "1.0.0"
+edition = "2021"
+description = "Имитационная модель BMAP-потока событий и проверка качества оценивания параметров"
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
