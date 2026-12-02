@@ -42,7 +42,8 @@ fn parse_arguments(arguments: Vec<String>) -> Result<CliAction, String> {
         match arguments[index].as_str() {
             "-h" | "--help" => return Ok(CliAction::Help),
             "--config" => {
-                options.config_path = PathBuf::from(next_value(&arguments, &mut index, "--config")?);
+                options.config_path =
+                    PathBuf::from(next_value(&arguments, &mut index, "--config")?);
             }
             "--time" => {
                 let value = next_value(&arguments, &mut index, "--time")?;
@@ -71,10 +72,7 @@ fn parse_arguments(arguments: Vec<String>) -> Result<CliAction, String> {
             "--trace-limit" => {
                 let value = next_value(&arguments, &mut index, "--trace-limit")?;
                 options.trace_limit = value.parse::<usize>().map_err(|error| {
-                    format!(
-                        "Некорректное значение --trace-limit '{}': {}",
-                        value, error
-                    )
+                    format!("Некорректное значение --trace-limit '{}': {}", value, error)
                 })?;
             }
             unknown => {
@@ -107,10 +105,10 @@ fn next_value<'a>(
 }
 
 pub fn help_text() -> &'static str {
-    r#"BMAP simulator (Rust)
+    r#"BMAP simulator: задание 1
 
 Использование:
-  cargo run --release -- [параметры]
+  cargo run --release -p bmap_task1 -- [параметры]
 
 Параметры:
   --config <path>          Файл модели (по умолчанию model.cfg)
@@ -122,7 +120,7 @@ pub fn help_text() -> &'static str {
   -h, --help               Показать справку
 
 Пример:
-  cargo run --release -- --config model.cfg --time 1000000 \
+  cargo run --release -p bmap_task1 -- --config model.cfg --time 1000000 \
       --seed 20260930 --output results --trace-limit 100
 "#
 }

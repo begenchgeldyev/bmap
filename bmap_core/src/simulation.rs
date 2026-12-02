@@ -25,13 +25,7 @@ pub struct SimulationResult {
 }
 
 impl SimulationResult {
-    pub fn transition_count(
-        &self,
-        model: &BmapModel,
-        i: usize,
-        j: usize,
-        k: usize,
-    ) -> u64 {
+    pub fn transition_count(&self, model: &BmapModel, i: usize, j: usize, k: usize) -> u64 {
         self.transition_counts[model.flat_index(i, j, k)]
     }
 }
@@ -132,7 +126,7 @@ pub fn simulate(
     })
 }
 
-fn sample_marked_transition(
+pub(crate) fn sample_marked_transition(
     model: &BmapModel,
     state: usize,
     rng: &mut SplitMix64,

@@ -1,9 +1,6 @@
-[package]
-name = "bmap_simulator"
-version = "1.0.0"
-edition = "2021"
-description = "Имитационная модель BMAP-потока событий и проверка качества оценивания параметров"
-publish = false
+[workspace]
+members = ["bmap_core", "task1", "task2", "task3"]
+resolver = "2"
 
 [profile.release]
 lto = true

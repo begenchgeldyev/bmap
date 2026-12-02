@@ -1,0 +1,13 @@
+[package]
+name = "bmap_task2"
+version = "1.0.0"
+edition = "2021"
+description = "Задание 2: моделирование СМО с пакетным обслуживанием BMAP-заявок"
+publish = false
+
+[[bin]]
+name = "bmap_task2"
+path = "src/main.rs"
+
+[dependencies]
+bmap_core = { path = "../bmap_core" }

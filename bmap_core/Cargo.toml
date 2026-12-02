@@ -1,0 +1,10 @@
+[package]
+name = "bmap_core"
+version = "1.0.0"
+edition = "2021"
+description = "Общая библиотека BMAP-модели и СМО с пакетным обслуживанием"
+publish = false
+
+[lib]
+name = "bmap_core"
+path = "src/lib.rs"

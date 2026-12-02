@@ -1,0 +1,2 @@
+n;k_max;lambdas;mu;servers;strict_fifo;simulation_time;seed;initial_state;packets_arrived;requests_arrived;packets_served;packets_delayed;mean_waiting_time;mean_waiting_time_delayed;max_waiting_time;mean_busy_servers;utilization;mean_packets_in_queue;mean_requests_in_queue;packets_left_in_queue;requests_left_in_queue
+3;3;0.800000, 1.200000, 1.600000;1.000000;3;0;1000000.000000;20260930;0;793034;1445341;793031;347666;1.645312;3.752980;40.313048;1.444257;0.481419;1.304787;3.106274;3;9

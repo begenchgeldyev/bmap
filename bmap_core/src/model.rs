@@ -150,7 +150,9 @@ impl BmapModel {
                         format!("Строка {}: неизвестный параметр '{}'", line_number, key)
                     })?;
                     if row_index_text.is_empty()
-                        || !row_index_text.chars().all(|character| character.is_ascii_digit())
+                        || !row_index_text
+                            .chars()
+                            .all(|character| character.is_ascii_digit())
                     {
                         return Err(format!(
                             "Строка {}: имя строки вероятностей должно иметь вид p0, p1, ...",
@@ -175,8 +177,7 @@ impl BmapModel {
         }
 
         let n = n.ok_or_else(|| "В конфигурации отсутствует параметр n".to_string())?;
-        let k_max =
-            k_max.ok_or_else(|| "В конфигурации отсутствует параметр k_max".to_string())?;
+        let k_max = k_max.ok_or_else(|| "В конфигурации отсутствует параметр k_max".to_string())?;
         let lambdas =
             lambdas.ok_or_else(|| "В конфигурации отсутствует параметр lambdas".to_string())?;
 

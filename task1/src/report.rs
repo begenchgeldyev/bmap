@@ -2,9 +2,9 @@ use std::fmt::Write as FmtWrite;
 use std::fs;
 use std::path::Path;
 
-use crate::estimation::{Estimates, QualitySummary};
-use crate::model::BmapModel;
-use crate::simulation::SimulationResult;
+use bmap_core::estimation::{Estimates, QualitySummary};
+use bmap_core::model::BmapModel;
+use bmap_core::simulation::SimulationResult;
 
 pub fn write_results(
     output_dir: &Path,
@@ -44,10 +44,7 @@ pub fn write_results(
         &output_dir.join("probability_estimates.csv"),
         &build_probability_csv(model, simulation, estimates, quality),
     )?;
-    write_text(
-        &output_dir.join("trace.csv"),
-        &build_trace_csv(simulation),
-    )?;
+    write_text(&output_dir.join("trace.csv"), &build_trace_csv(simulation))?;
     write_text(
         &output_dir.join("summary.csv"),
         &build_summary_csv(model, simulation, quality, seed, initial_state),
@@ -96,11 +93,7 @@ fn build_text_report(
     writeln!(report).unwrap();
     writeln!(report, "Оценки по наблюдаемой реализации:").unwrap();
     writeln!(report, "  lambda_hat_i = N_i / S_i,").unwrap();
-    writeln!(
-        report,
-        "  p_hat_ij^(k) = N_ij^(k) / N_i,"
-    )
-    .unwrap();
+    writeln!(report, "  p_hat_ij^(k) = N_ij^(k) / N_i,").unwrap();
     writeln!(
         report,
         "где S_i - суммарное время в состоянии i, N_i - число завершённых"
@@ -111,11 +104,7 @@ fn build_text_report(
         "выдержек из состояния i, N_ij^(k) - число переходов i->j с пакетом k."
     )
     .unwrap();
-    writeln!(
-        report,
-        "Показатель качества: q(a) = |a - a_hat| / |a|."
-    )
-    .unwrap();
+    writeln!(report, "Показатель качества: q(a) = |a - a_hat| / |a|.").unwrap();
     writeln!(
         report,
         "Суммарный показатель Q - арифметическое среднее всех определённых q(a)."
@@ -251,10 +240,7 @@ fn build_text_report(
     writeln!(
         report,
         "Q, % = {}",
-        format_optional(
-            quality.average_relative_error.map(|value| value * 100.0),
-            9
-        )
+        format_optional(quality.average_relative_error.map(|value| value * 100.0), 9)
     )
     .unwrap();
     writeln!(
@@ -266,10 +252,7 @@ fn build_text_report(
     writeln!(
         report,
         "Максимальный q, % = {}",
-        format_optional(
-            quality.maximum_relative_error.map(|value| value * 100.0),
-            9
-        )
+        format_optional(quality.maximum_relative_error.map(|value| value * 100.0), 9)
     )
     .unwrap();
     writeln!(report).unwrap();
@@ -360,9 +343,7 @@ fn build_probability_csv(
 }
 
 fn build_trace_csv(simulation: &SimulationResult) -> String {
-    let mut csv = String::from(
-        "transition_index,time,from_state,to_state,batch_size,sojourn\n",
-    );
+    let mut csv = String::from("transition_index,time,from_state,to_state,batch_size,sojourn\n");
     for record in &simulation.trace {
         writeln!(
             csv,
@@ -442,13 +423,8 @@ fn build_summary_csv(
 }
 
 fn write_text(path: &Path, text: &str) -> Result<(), String> {
-    fs::write(path, text).map_err(|error| {
-        format!(
-            "Не удалось записать файл '{}': {}",
-            path.display(),
-            error
-        )
-    })
+    fs::write(path, text)
+        .map_err(|error| format!("Не удалось записать файл '{}': {}", path.display(), error))
 }
 
 fn format_optional(value: Option<f64>, digits_after_decimal: usize) -> String {
