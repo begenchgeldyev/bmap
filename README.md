@@ -63,6 +63,8 @@ q(a) = |a - a_hat| / |a|.
 
 Средние по времени показатели (занятые приборы, длины очередей) вычисляются интегрированием состояния между событиями.
 
+Отчёт для сдачи (PDF, 10 страниц) лежит в `report/tasks-2-3.pdf`, источник вёрстки — `report/tasks-2-3.html`.
+
 ## Структура проекта
 
 ```text
@@ -82,6 +84,7 @@ bmap/
 ├── task1/src/{main.rs, cli.rs, report.rs}
 ├── task2/src/{main.rs, cli.rs, report.rs}
 ├── task3/src/{main.rs, cli.rs, report.rs}
+├── report/{tasks-2-3.html, tasks-2-3.pdf}   отчёт для сдачи
 └── results/
     ├── report.txt          задание 1
     ├── summary.csv         задание 1
